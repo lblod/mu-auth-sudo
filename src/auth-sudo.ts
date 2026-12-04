@@ -81,7 +81,6 @@ async function executeRawQuery<C extends SPARQLQueryConfig>(queryString: string,
     // note that URLSearchParams is used because it correctly encodes for form-urlencoded
     const formData = new URLSearchParams();
     formData.set("query", queryString);
-    headers.append('Content-Length', formData.toString().length.toString());
 
     let response;
     if (connectionOptions.authUser && connectionOptions.authPassword ) {
